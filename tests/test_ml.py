@@ -88,3 +88,17 @@ def test_precision_recall_zero_division():
 
     assert precision == 0.0
     assert recall == 0.0
+
+
+def test_f1_score():
+
+    result = ml_utils.f1(0.8, 0.5)
+
+    assert result == pytest.approx(0.6153846)
+
+
+def test_f1_zero_division():
+
+    result = ml_utils.f1(0.0, 0.0)
+
+    assert result == 0.0
