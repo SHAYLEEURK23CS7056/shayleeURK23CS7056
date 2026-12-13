@@ -68,3 +68,23 @@ def test_confusion_counts_all_correct():
     )
 
     assert (tp, tn, fp, fn) == (2, 2, 0, 0)
+
+
+def test_precision_recall():
+
+    precision, recall = ml_utils.precision_recall(
+        8, 2, 3, 2
+    )
+
+    assert precision == 8 / 11
+    assert recall == 8 / 10
+
+
+def test_precision_recall_zero_division():
+
+    precision, recall = ml_utils.precision_recall(
+        0, 5, 0, 0
+    )
+
+    assert precision == 0.0
+    assert recall == 0.0
