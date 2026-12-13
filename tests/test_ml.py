@@ -45,3 +45,26 @@ def test_apply_threshold_custom():
     assert ml_utils.apply_threshold(
         [0.3, 0.6, 0.8], threshold=0.6
     ) == [0, 1, 1]
+
+
+def test_confusion_counts():
+
+    tp, tn, fp, fn = ml_utils.confusion_counts(
+        [1, 0, 1, 0, 1, 0],
+        [1, 0, 0, 1, 1, 0]
+    )
+
+    assert tp == 2
+    assert tn == 2
+    assert fp == 1
+    assert fn == 1
+
+
+def test_confusion_counts_all_correct():
+
+    tp, tn, fp, fn = ml_utils.confusion_counts(
+        [1, 1, 0, 0],
+        [1, 1, 0, 0]
+    )
+
+    assert (tp, tn, fp, fn) == (2, 2, 0, 0)
