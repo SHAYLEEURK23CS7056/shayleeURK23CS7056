@@ -102,3 +102,28 @@ def test_f1_zero_division():
     result = ml_utils.f1(0.0, 0.0)
 
     assert result == 0.0
+
+
+def test_encode_empty_list():
+    assert ml_utils.encode_labels([]) == []
+
+
+def test_split_custom_test_size():
+    X = [[i, i * 2] for i in range(40)]
+    y = [0] * 28 + [1] * 12
+
+    a, b, c, d, scaler = ml_utils.split_and_scale(
+        X, y, test_size=0.2
+    )
+
+    assert len(a) == 32
+    assert len(b) == 8
+    assert sum(d) == 2
+
+
+def test_apply_threshold_empty():
+    assert ml_utils.apply_threshold([]) == []
+
+
+def test_f1_perfect_score():
+    assert ml_utils.f1(1.0, 1.0) == 1.0

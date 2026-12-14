@@ -1,0 +1,23 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+Include/
+Lib/
+Scripts/
+pyvenv.cfg
+
+# Generated output
+out/
+
+# Editor settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
